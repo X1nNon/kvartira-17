@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="description" content="Демо планировщика вечера в антикафе «Квартира 17». Выберите стол или свой зал, посчитайте стоимость встречи и уточните дату в ВК.">
+  <meta property="og:title" content="Квартира 17 · Собираемся на Ваське">
+  <meta property="og:description" content="Посчитайте вечер для своей компании. Демонстрационная версия.">
+  <meta property="og:image" content="https://x1nnon.github.io/kvartira-17/assets/img/tabletop.webp">
+  <title>Квартира 17 · План вечера на Ваське</title>
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/rubik-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#plan">К расчёту вечера</a>
+  <header class="mast wrap">
+    <a class="brand" href="#top" aria-label="Квартира 17, начало страницы">
+      <img src="assets/mark.svg" width="46" height="46" alt="">
+      <span><strong>Квартира 17</strong><small>АНТИКАФЕ НА ВАСЬКЕ</small></span>
+    </a>
+    <nav aria-label="По странице"><a href="#plan">План вечера</a><a href="#rooms">Комнаты</a></nav>
+    <a class="outline schedule" href="https://vk.cc/cBYTDM" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="assets/icons.svg#calendar"/></svg>Расписание игр</a>
+  </header>
+
+  <main id="top">
+    <section class="hero wrap" aria-labelledby="intro-title">
+      <div class="intro">
+        <div class="place"><svg aria-hidden="true"><use href="assets/icons.svg#pin"/></svg>Санкт-Петербург, Васильевский остров</div>
+        <h1 id="intro-title">Собираемся<br><span>на Ваське.</span></h1>
+        <p>Настолки за общим столом, приставка в своей комнате или игра с ведущим. Посчитайте, сколько выйдет с каждого.</p>
+        <a class="btn primary" href="#plan"><svg aria-hidden="true"><use href="assets/icons.svg#dice"/></svg>Посчитать вечер</a>
+      </div>
+      <div class="hero-art"><img src="assets/img/tabletop.webp" alt="Игральные кости, фишки и ключ с брелоком 17 на жёлтом столе" width="1440" height="1080" fetchpriority="high"></div>
+    </section>
+
+    <section class="planner" id="plan" aria-labelledby="plan-title">
+      <div class="wrap">
+        <div class="section-head"><div><h2 id="plan-title">План вечера</h2><p>Сколько вас и на сколько часов собираетесь?</p></div><span class="demo">Демоверсия</span></div>
+        <div class="plan-grid">
+          <form class="settings" id="settings" onsubmit="return false">
+            <div class="two-fields">
+              <div class="field"><label for="guests">Гостей</label><div class="stepper">
+                <button type="button" data-step="guests" data-by="-1" aria-label="Уменьшить число гостей">−</button>
+                <input id="guests" type="number" inputmode="numeric" min="1" max="30" value="6" required>
+                <button type="button" data-step="guests" data-by="1" aria-label="Увеличить число гостей">+</button>
+              </div></div>
+              <div class="field"><label for="hours">Часов</label><div class="stepper">
+                <button type="button" data-step="hours" data-by="-1" aria-label="Уменьшить длительность">−</button>
+                <input id="hours" type="number" inputmode="numeric" min="1" max="11" value="2" required>
+                <button type="button" data-step="hours" data-by="1" aria-label="Увеличить длительность">+</button>
+              </div></div>
+            </div>
+            <fieldset><legend>Когда идёте?</legend><div class="segments"><label><input type="radio" name="day" value="weekday" checked><span>В будни</span></label><label><input type="radio" name="day" value="weekend"><span>В выходной</span></label></div></fieldset>
+            <fieldset><legend>Где соберётесь?</legend><div class="segments"><label><input type="radio" name="format" value="table" checked><span>За общим столом</span></label><label><input type="radio" name="format" value="room"><span>В своём зале</span></label></div></fieldset>
+            <div class="room-field field" hidden id="room-field"><label for="room-choice">Комната</label><select id="room-choice"></select><p id="room-hint"></p></div>
+            <label class="host-row"><span><strong>Позвать ведущего игр</strong><small>Объяснит правила и проведёт игру. 1 000 ₽/час.</small></span><input id="host" type="checkbox" role="switch"><span class="switch" aria-hidden="true"></span></label>
+          </form>
+          <div class="receipt">
+            <div class="receipt-head"><span class="ticket-label">ВАШ ВЕЧЕР</span><svg aria-hidden="true"><use href="assets/icons.svg#dice"/></svg></div>
+            <div aria-live="polite" aria-atomic="true" id="result">
+              <p id="receipt-title">Общий стол</p>
+              <p class="receipt-meta" id="receipt-meta">6 гостей · 2 часа · в будни</p>
+              <div class="price-lines"><div><span id="base-label">Время в антикафе</span><b id="base">2 520 ₽</b></div><div><span id="host-label">Ведущий игр</span><b id="host-price">Без ведущего</b></div></div>
+              <div class="total-label" id="total-label">За всю компанию</div>
+              <strong id="total" class="total">2 520 ₽</strong>
+              <p id="share">420 ₽ с человека</p>
+              <p class="calc-note" id="calc-note"></p>
+            </div>
+            <button class="btn primary book" id="book" type="button"><svg aria-hidden="true"><use href="assets/icons.svg#chat"/></svg>Уточнить свободную дату</button>
+          </div>
+        </div>
+        <details class="rules"><summary>Как считается стоимость</summary>
+          <p>За общим столом минута стоит 3,50 ₽ с гостя. Дневной максимум на одного человека составляет 700 ₽ в будни и 900 ₽ в выходные. Расчёт действует для визитов до 23:00. Льготы и праздничные дни уточняются у администратора.</p>
+          <p>Ведущий стоит 1 000 ₽ в час на компанию. В расчёте он с вами весь вечер. Цены на отдельные залы взяты из описания комнат. Условия брони и минимальную оплату подтверждает администратор.</p>
+          <p><a href="https://2gis.ru/spb/firm/70000001063121475/tab/prices" target="_blank" rel="noopener">Прайс от 30 ноября 2026</a> · <a href="https://vk.ru/@vkvartire17-zaly-v-horoshem-meste-na-vaske" target="_blank" rel="noopener">Тарифы комнат</a></p>
+        </details>
+      </div>
+    </section>
+
+    <section class="rooms wrap" id="rooms" aria-labelledby="rooms-title">
+      <div class="section-head"><div><h2 id="rooms-title">За дверями Квартиры</h2><p>Шесть комнат. В «Зазеркалье» заходят прямо через шкаф.</p></div></div>
+      <div class="gallery">
+        <div class="room-photo"><img id="room-photo" src="assets/img/looking-glass.webp" width="900" height="675" loading="lazy" alt="Интерьер комнаты Зазеркалье"><span id="photo-count">01 / 06</span></div>
+        <div class="room-story">
+          <div class="story-top"><span class="capacity" id="capacity">До 12 гостей</span><div class="pager"><button type="button" id="prev" aria-label="Предыдущая комната">‹</button><button type="button" id="next" aria-label="Следующая комната">›</button></div></div>
+          <div aria-live="polite" aria-atomic="true"><h3 id="room-name">Зазеркалье</h3><p id="room-description">За дверцей шкафа прячется комната для чаепитий. На зелёном полу хватит места и для танцев под Just Dance.</p></div>
+          <button type="button" class="text-btn" id="try-room">Посчитать этот зал</button>
+        </div>
+      </div>
+      <div class="more"><div><svg aria-hidden="true"><use href="assets/icons.svg#cards"/></svg><div><h3>Настолка с собой</h3><p>Прокат от 200 ₽. Сумма зависит от игры и срока аренды.</p></div></div><a href="https://vk.me/id733723393" target="_blank" rel="noopener">Спросить про игру</a></div>
+    </section>
+  </main>
+  <footer class="wrap footer"><span>Квартира 17 · Васильевский остров</span><span>Демо сайта · <a href="https://x1nnon.github.io/portfolio/" target="_blank" rel="noopener">Евгений Афонин</a></span></footer>
+
+  <dialog id="booking" aria-labelledby="booking-title">
+    <div class="dialog-top"><h2 id="booking-title">Уточнить дату</h2><button class="close" type="button" id="close" aria-label="Закрыть">×</button></div>
+    <p class="dialog-intro">Выберите дату или оставьте её открытой. Скопируйте сообщение и вставьте в чат администратора.</p>
+    <div class="two-fields"><div class="field"><label for="date">Дата</label><input type="date" id="date"></div><div class="field"><label for="arrival">Время начала</label><input type="time" id="arrival" step="60"></div></div>
+    <p class="dialog-hint" id="dialog-hint" role="status"></p>
+    <label class="message-label" for="message">Сообщение администратору</label><textarea id="message" readonly rows="5"></textarea>
+    <div class="dialog-actions"><button class="btn primary" type="button" id="copy">Скопировать текст</button><a class="outline" href="https://vk.me/id733723393" target="_blank" rel="noopener">Открыть ВК</a></div>
+    <p id="copy-status" role="status"></p>
+  </dialog>
+</body></html>

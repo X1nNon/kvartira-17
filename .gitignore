@@ -1,0 +1,9 @@
+# GitHub Pages serves only the public demo. Local research, tooling and drafts stay here.
+/*
+!/.gitignore
+!/.nojekyll
+!/index.html
+!/styles.css
+!/app.js
+!/assets/
+!/assets/**
